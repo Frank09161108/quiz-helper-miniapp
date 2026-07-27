@@ -1,0 +1,59 @@
+[account]
+# employee_name：员工登录姓名；可用环境变量 QUIZ_EMPLOYEE_NAME 覆盖。
+# employee_password：员工登录密码；可用环境变量 QUIZ_EMPLOYEE_PASSWORD 覆盖。
+# remember_password：登录时是否勾选“记住密码”。
+# 也可分别用 QUIZ_EMPLOYEE_NAME、QUIZ_EMPLOYEE_PASSWORD 环境变量覆盖。
+employee_name = "请填写姓名"
+employee_password = "请填写密码"
+remember_password = true
+
+[window]
+# title_keyword：用于定位微信小程序窗口的唯一标题片段；可先运行 list-windows。
+# 运行 list-windows 后，把能唯一匹配小程序窗口的标题片段填在这里。
+title_keyword = "答题"
+
+[qwen]
+# base_url：通义千问 OpenAI 兼容接口地址。
+# vision_model：负责页面截图识别的视觉模型。
+# answer_model：题库未命中时负责答题的文本模型。
+# timeout_seconds：单次模型请求超时时间，单位为秒。
+# max_retries：模型请求失败后的最大重试次数。
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+vision_model = "qwen3-vl-plus"
+answer_model = "qwen-plus"
+timeout_seconds = 120
+max_retries = 3
+
+[automation]
+# page_wait_seconds：普通页面点击后等待界面切换的时间，单位为秒。
+# question_load_wait_seconds：开始答题后等待题目初始化的时间，单位为秒。
+# question_ready_max_attempts：题目尚未加载完整时的最大截图重试次数。
+# option_click_wait_seconds：选项点击后等待截图校验的时间，单位为秒。
+# multi_first_option_wait_seconds：多选题点击首个选项后的等待时间，单位为秒。
+# selection_verify_attempts：答案选中状态的最大校验及修复轮数。
+# low_confidence_retries：页面识别置信度过低时的最大重试次数。
+# result_expand_wait_seconds：点击“查看答案解析”后等待内容展开的时间，单位为秒。
+# max_steps：单次自动答题允许执行的最大页面步骤数。
+# dry_run：为 true 时只识别页面，不执行点击和输入。
+# save_screenshots：是否将运行过程截图保存到 artifacts 目录。
+page_wait_seconds = 2.0
+# 点击“开始答题”后，为服务器准备题目预留的专用等待时间。
+question_load_wait_seconds = 6.0
+question_ready_max_attempts = 5
+# 选项连续点击过快时，小程序可能漏掉点击。
+option_click_wait_seconds = 0.8
+# 多选题点击第一个选项后，等待页面布局稳定；其余选项连续点击。
+multi_first_option_wait_seconds = 2.0
+selection_verify_attempts = 3
+low_confidence_retries = 3
+result_expand_wait_seconds = 5.0
+max_steps = 80
+dry_run = false
+save_screenshots = true
+
+[schedule]
+# day：Windows 计划任务运行星期，使用 MON、TUE 等英文缩写。
+# time：Windows 计划任务运行时间，格式为 HH:mm。
+# 仅供 install_weekly_task.ps1 读取。
+day = "MON"
+time = "09:00"

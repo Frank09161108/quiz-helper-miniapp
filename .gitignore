@@ -1,0 +1,16 @@
+.env
+config.toml
+data/
+artifacts/
+.venv/
+seed/
+.idea/
+/*.png
+/*.jpg
+/*.jpeg
+*.log
+Thumbs.db
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
